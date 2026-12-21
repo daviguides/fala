@@ -3,10 +3,12 @@
   Compose window preview + copy buttons for subject and body.
 
   PLACEHOLDERS (replace when generating):
-    {{TITLE}}       Browser tab title (2 to 4 words, no recipient name)
-    {{TO_EMAIL}}    Recipient email
-    {{SUBJECT}}     Email subject line
-    {{EMAIL_BODY}}  Email body, rich HTML with ALL styles inline
+    Each NAME below appears as a double-brace token in the body only.
+    Replace EVERY occurrence; then check the output has no double-brace token left.
+    TITLE       Browser tab title (2 to 4 words, no recipient name)
+    TO_EMAIL    Recipient email
+    SUBJECT     Email subject line
+    EMAIL_BODY  Email body, rich HTML with ALL styles inline
 
   BODY RULES (what gets pasted into Gmail):
     - Styles inline on each element (email clients drop <style> blocks)

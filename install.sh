@@ -107,7 +107,7 @@ print_header() {
   box_top
   box_empty
   printf "${CYAN}│${NC}   ${BOLD}F  A  L  A${NC}     Multi-Channel Communication    ${CYAN}│${NC}\n"
-  printf "${CYAN}│${NC}                   for Claude Code (v0.3.2)        ${CYAN}│${NC}\n"
+  printf "${CYAN}│${NC}                   for Claude Code (v0.3.3)        ${CYAN}│${NC}\n"
   box_empty
   box_separator
 }

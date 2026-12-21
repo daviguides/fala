@@ -5,13 +5,15 @@
   Copy button grabs plain text from textarea (WhatsApp strips rich text).
 
   PLACEHOLDERS (replace when generating):
-    {{TITLE}}              — Main heading
-    {{SUBTITLE}}           — Optional italic subtitle below heading
-    {{RENDERED_CONTENT}}   — HTML content: <h2>, <p>, <ul><li>, <b>, etc.
-    {{WHATSAPP_CONTENT}}   — Same content in WhatsApp markdown:
+    Each NAME below appears as a double-brace token in the body only.
+    Replace EVERY occurrence; then check the output has no double-brace token left.
+    TITLE              — Main heading
+    SUBTITLE           — Optional italic subtitle below heading
+    RENDERED_CONTENT   — HTML content: <h2>, <p>, <ul><li>, <b>, etc.
+    WHATSAPP_CONTENT   — Same content in WhatsApp markdown:
                               *bold*, _italic_, • bullets, plain newlines
-    {{BUTTON_LABEL}}       — "Copiar para WhatsApp" or equivalent
-    {{BUTTON_COPIED}}      — "Copiado" or equivalent
+    BUTTON_LABEL       — "Copiar para WhatsApp" or equivalent
+    BUTTON_COPIED      — "Copiado" or equivalent
 -->
 <!doctype html>
 <html lang="pt-BR">

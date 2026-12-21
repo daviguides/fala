@@ -6,12 +6,14 @@
   Slack receives bold, bullets, and line breaks from clipboard.
 
   PLACEHOLDERS (replace when generating):
-    {{TITLE}}            — Page title (for browser tab)
-    {{COPY_CONTENT}}     — Flat HTML content inside the copy zone:
+    Each NAME below appears as a double-brace token in the body only.
+    Replace EVERY occurrence; then check the output has no double-brace token left.
+    TITLE            — Page title (for browser tab)
+    COPY_CONTENT     — Flat HTML content inside the copy zone:
                             <b>bold</b>, <br><br> between sections,
                             <ul><li> for bullets. NO <p> tags.
-    {{BUTTON_LABEL}}     — "Copy for Slack" or "Copiar para Slack"
-    {{BUTTON_COPIED}}    — "Copied!" or "Copiado!"
+    BUTTON_LABEL     — "Copy for Slack" or "Copiar para Slack"
+    BUTTON_COPIED    — "Copied!" or "Copiado!"
 
   RULES:
     - NO <p> tags inside copy-zone (Slack collapses margins)

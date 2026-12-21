@@ -149,6 +149,16 @@ Use `open` only for HTML files intended for the browser. For code, markdown, con
 ✅ `` *3. Internal routes `/api/internal/creator/:userId/*`* `` (path in backticks), or U+200B between the two asterisks
 
 
+## Failure 16: Placeholder left in the copy zone
+
+**What happened**: Slack draft opened showing a literal `{{COPY_CONTENT}}`. The template listed the placeholders in its header comment, and a first-match `replace` filled the comment instead of the copy zone. Happened twice in a row.
+
+**Root cause**: The same token appeared in the comment and in the body, and the output was never checked for leftover tokens.
+
+❌ `html.replace('{{COPY_CONTENT}}', body)` (hits the comment first), open without checking
+✅ Tokens only in the body, `replaceAll`, then `grep -c '{{'` on the output is 0 before `open`
+
+
 ## Failure 15: Sent through a CLI without approval of the text
 
 **What happened**: User asked to send a message through their Slack CLI. Assistant wrote the text and sent it right away, without showing a draft. User required approval of the exact text before any send.

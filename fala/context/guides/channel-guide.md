@@ -179,4 +179,5 @@ Copy buttons:
 3. **No recipient name in title**: "One-Pager for Kyle" is wrong, user knows who it's for.
 4. **Dark mode support** in all templates.
 5. **Button text in user's language**: "Copiar para WhatsApp", not "Copy for WhatsApp" (when user speaks Portuguese).
-6. **Always save as local HTML** and open with `open <path>`. Never use the Artifact tool.
+6. **Fill templates token by token**: each `{{NAME}}` appears only in the template body (the header comment lists bare names). Replace every occurrence (`replaceAll`, not a first-match `replace`), then check the generated file has no `{{` left before opening it.
+7. **Always save as local HTML** and open with `open <path>`. Never use the Artifact tool.
