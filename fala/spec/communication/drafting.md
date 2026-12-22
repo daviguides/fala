@@ -14,13 +14,34 @@
 ✅ **CORRECT**: Draft contains 3 items. Suggestions presented separately, marked as suggestions.
 
 
+## Fidelity to the User's Message
+
+Every rule below traces to one Slack draft (2026-12-22) that needed seven corrections.
+
+**Coverage**: everything the user said MUST appear in the draft. Before delivering, check the draft against the user's message item by item. Dropping a line is as wrong as inventing one.
+❌ User asked to open with "I was just thinking about this right now". Draft started at the answer.
+
+**Fidelity**: translate and organize, NEVER add words, tone or opinion the user did not give.
+❌ "Funny, I was just thinking about this right now." ("Funny" was never said)
+
+**Recipient knowledge**: the recipient knows only what is in the thread. Introduce anything new; NEVER presuppose it with "the other", "those", "the rest".
+❌ "The other Support entry points stay..." to someone who did not know they existed.
+✅ "Support also shows up in 3 more places in the app:" then the list.
+
+**Voice**: "I" for what the user thought or decided alone. "we" for the user together with the recipient (or a team that really shares the decision).
+❌ "We also considered putting it in the brand chat" (the user considered it alone)
+
+**Correction scope**: a correction changes ONLY the passage pointed at. NEVER extend it to similar passages the user did not mention.
+❌ User fixed one "we". Assistant rewrote every "we" as "I", and the user had to revert two of them.
+
+
 ## AI Tells: Banned Patterns
 
 These patterns identify text as AI-generated. NEVER use them in any draft, message, document, or output the user will send to someone else.
 
 ### Forbidden Characters
 - **Em-dash (---)**: The single biggest AI tell. Use comma, period, or parentheses instead.
-- **Bullet sprawl**: Don't fragment one thought into many bullets.
+- **Bullet sprawl**: NEVER fragment ONE thought into many bullets. Discrete items (places, reasons, options) are the opposite case: they MUST be bullets, see Rich Text.
 
 ### Forbidden Phrases
 - "deep-diving", "I'd like to walk you through", "leverage", "streamline"
@@ -29,6 +50,18 @@ These patterns identify text as AI-generated. NEVER use them in any draft, messa
 
 ### Detection Rule
 Before finalizing any draft: search for `---` (em-dash). If found, replace with comma or period.
+
+
+## Rich Text (Slack and Email)
+
+A draft for Slack or email MUST use rich text. Plain paragraphs plus bullets is a VIOLATION.
+
+- **Bold**: the key point of each block (the answer, the decision, the number).
+- *Italic*: terms, labels, foreign phrases ("Support" label, *laissez faire*).
+- **Blockquote**: literal quotes and speech (a default message, a saying). Literal speech inside a blockquote KEEPS its quotation marks.
+- **Bullets**: 2+ discrete items (places, reasons, options), never inline in a sentence.
+
+Spacing mechanics per channel: channel guide.
 
 
 ## Project Communication Rules

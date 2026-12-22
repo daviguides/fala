@@ -167,3 +167,37 @@ Use `open` only for HTML files intended for the browser. For code, markdown, con
 
 ❌ Write the text and run the CLI in the same step
 ✅ Show the channel HTML draft, wait for the user's OK on that text, then send
+
+## Failures 17 to 23: one Slack reply, seven corrections (2026-12-22)
+
+Reply to a teammate's question about where the iOS assistant entry point goes. Rules: drafting.md, Fidelity to the User's Message and Rich Text.
+
+### 17. Dropped what the user said
+User: "I was just thinking about this right now" goes at the top.
+❌ Draft opened straight with "Both, for v1:"
+✅ Check the draft against the user's message item by item before delivering.
+
+### 18. Added a word the user never said
+❌ "Funny, I was just thinking about this right now."
+✅ "I was just thinking about this right now."
+
+### 19. Presupposed what the recipient knows
+❌ "The other Support entry points (Settings, Earnings, ...) stay on the current form" (the recipient did not know there were others)
+✅ "Support also shows up in 3 more places in the app:" then the list.
+
+### 20. Discrete items written inline
+❌ "...3 more places in the app: Settings, Earnings, and Trybe Support inside the brand chat."
+✅ The intro line, a blank line, then one bullet per place.
+
+### 21. "we" for a solo thought
+❌ "We also considered putting it inside the brand chat, ... so we're not mixing the two."
+✅ "I also considered ..., so I'm not mixing the two." The other "we" lines (user and recipient planning together) stay.
+
+### 22. Correction applied beyond its scope
+User fixed one "we". Assistant rewrote all of them as "I", and the user had to revert two.
+❌ Apply a correction to every similar passage
+✅ Change only the passage pointed at
+
+### 23. Plain text in a rich-text channel
+❌ Bullets and plain paragraphs only; the default message inline as `... like "How can I help you?"`; then a blockquote without quotation marks; then a blockquote invisible in the preview (template reset `* { margin: 0; padding: 0 }`, no blockquote CSS).
+✅ Bold key points, italic labels, `<blockquote>"How can I help you?"</blockquote>` with its quotes, `<br><br>` before every list or quote and `<br>` after it, and a preview that renders quotes like Slack.

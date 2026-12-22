@@ -66,8 +66,10 @@ function copyWhats() {
 
 ### Format Rules
 - Slack receives rich text from clipboard when copying rendered HTML.
-- Use `<b>` for bold, `<ul><li>` for bullets.
+- Use `<b>` for bold, `<i>` for italic, `<ul><li>` for bullets, `<blockquote>` for quotes (Slack pastes it as a quote).
 - Use `<br><br>` between sections: Slack eats CSS margins.
+- Blank line around a block (`<ul>`, `<blockquote>`): `text<br><br><ul>...</ul><br>next text`. A single `<br>` before a block only ends the line and adds no blank line; after the block, one `<br>` is enough.
+- Literal speech in a blockquote keeps its quotes: `<blockquote>"How can I help you?"</blockquote>`.
 - NO `<p>` tags: Slack collapses margins, sections run together.
 - NO markdown in the copy zone: `*bold*` pastes as literal asterisks.
 
@@ -81,7 +83,11 @@ Copy zone (both what the user sees AND what gets copied):
     Content.<br><br>
     <b>Section</b><br>
     More content.<br><br>
-    <ul><li>Item 1</li><li>Item 2</li></ul>
+    Intro to the list:<br><br>
+    <ul><li><b>Item 1</b> detail</li><li>Item 2</li></ul><br>
+    Default message:<br><br>
+    <blockquote>"Quoted speech"</blockquote><br>
+    Closing.
   </div>
 
 Copy button:
@@ -107,7 +113,12 @@ function copyRich() {
 - `navigator.clipboard.write()` with text/html: inconsistent line breaks
 - `<p>` tags: Slack collapses margins
 - Markdown in the copy zone: pasted literally
-- Nested `<div>` structure: use flat HTML
+- Nested `<div>` inside the copy zone: use flat HTML (the preview chrome around it may nest)
+
+### Preview (Slack conversation look)
+The template renders the draft as a Slack message: Lato 15px, 36px avatar (radius 8px), sender name in weight 900, muted time, Slack panel colors in dark (`#1a1d21`) and light. When the draft answers someone, `CONTEXT_BLOCK` shows their message above it. The copy button copies only `#copy-zone`.
+
+Placeholders (all in the body): `TITLE`, `CONTEXT_BLOCK` (prior message HTML or empty), `SENDER_AVATAR_HTML`, `SENDER_NAME`, `COPY_CONTENT`, `BUTTON_LABEL`, `BUTTON_COPIED`, `HINT`. The avatar is a local absolute path the project names (never a file inside the plugin); without one, use the initial-letter avatar.
 
 ### Sending via the Web API (CLI)
 `chat.postMessage` takes mrkdwn text, not HTML. Use this when the user asks to send through a CLI.
